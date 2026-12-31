@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeepWolf Studios — Independent iOS Apps</title>
-  <meta name="description" content="Independent software studio building calm, privacy-first iOS apps: Helixia, Dosely Pro, PixAlien, and Tiktac Kids." />
+  <meta name="description" content="Independent software studio crafting calm, privacy-first mobile apps: Helixia, Dosely Pro, PixAlien, and Tiktac Kids." />
   <style>
     :root {
       --bg: #070B14;
+      --bg-glow: rgba(230, 195, 132, 0.12);
+      --nav-bg: rgba(7, 11, 20, 0.8);
       --surface: #101622;
       --surface-alt: #172030;
       --border: #1F293D;
@@ -15,17 +17,38 @@
       --muted: #9CA3AF;
       --faint: #64748B;
       --gold: #E6C384;
+      --gold-dim: rgba(230, 195, 132, 0.12);
       --sage: #6FA382;
+      --sage-dim: rgba(111, 163, 130, 0.14);
       --coral: #DF865E;
       --indigo: #8F9BFF;
     }
 
+    html[data-theme="light"] {
+      --bg: #F6F7FA;
+      --bg-glow: rgba(184, 134, 45, 0.08);
+      --nav-bg: rgba(246, 247, 250, 0.84);
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F6;
+      --border: #DCE2ED;
+      --text: #0F172A;
+      --muted: #475569;
+      --faint: #64748B;
+      --gold: #9A6F22;
+      --gold-dim: rgba(154, 111, 34, 0.1);
+      --sage: #3C7855;
+      --sage-dim: rgba(60, 120, 85, 0.1);
+      --coral: #B85A34;
+      --indigo: #4B5AD6;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(850px 440px at 50% -120px, rgba(230, 195, 132, 0.12), transparent 65%),
+        radial-gradient(850px 440px at 50% -120px, var(--bg-glow), transparent 65%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -33,31 +56,44 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 22px;
       width: 100%;
     }
 
-    header {
-      padding: 72px 0 44px;
+    /* Sticky Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
-    .studio-mark {
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+    .nav-brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 18px;
+      color: var(--text);
     }
     .studio-dot {
       width: 8px;
@@ -65,32 +101,114 @@
       border-radius: 50%;
       background: var(--gold);
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-right a:hover { color: var(--text); }
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--gold); }
+
+    /* Hero */
+    header {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
     h1 {
-      font-size: clamp(34px, 5vw, 50px);
+      font-size: clamp(36px, 5.2vw, 54px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 14px;
+      line-height: 1.08;
+      margin-bottom: 16px;
     }
     .lead {
       color: var(--muted);
       font-size: 18px;
-      max-width: 580px;
+      max-width: 600px;
+      margin-bottom: 26px;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0B0F17;
+    }
+    html[data-theme="light"] .btn-primary { color: #FFFFFF; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); }
 
+    /* Sections */
+    section { padding: 48px 0 8px; }
+    .section-head {
+      margin-bottom: 22px;
+    }
     .section-label {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--faint);
-      margin: 44px 0 20px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h2.section-title {
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .grid {
+    /* 2x2 Products Grid */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .product {
@@ -103,9 +221,9 @@
       padding: 26px;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    a.product:hover {
-      transform: translateY(-3px);
-      border-color: rgba(230, 195, 132, 0.45);
+    .product-active:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
     }
     .product-top {
       display: flex;
@@ -127,22 +245,17 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
     }
-    .app-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .icon-dosely {
-      background: linear-gradient(135deg, rgba(223, 134, 94, 0.25), rgba(230, 195, 132, 0.18));
+      background: linear-gradient(135deg, rgba(223, 134, 94, 0.22), rgba(230, 195, 132, 0.16));
       color: var(--coral);
     }
     .icon-pix {
-      background: linear-gradient(135deg, rgba(143, 155, 255, 0.22), rgba(111, 163, 130, 0.16));
+      background: linear-gradient(135deg, rgba(143, 155, 255, 0.2), rgba(111, 163, 130, 0.14));
       color: var(--indigo);
     }
     .icon-tiktac {
-      background: linear-gradient(135deg, rgba(111, 163, 130, 0.22), rgba(230, 195, 132, 0.16));
+      background: linear-gradient(135deg, rgba(111, 163, 130, 0.2), rgba(230, 195, 132, 0.14));
       color: var(--sage);
     }
 
@@ -161,16 +274,16 @@
     .status-live {
       color: var(--sage);
       border-color: rgba(111, 163, 130, 0.35);
-      background: rgba(111, 163, 130, 0.12);
+      background: var(--sage-dim);
     }
     .status-review {
       color: var(--gold);
       border-color: rgba(230, 195, 132, 0.35);
-      background: rgba(230, 195, 132, 0.1);
+      background: var(--gold-dim);
     }
 
-    .product h2 {
-      font-size: 21px;
+    .product h3 {
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
@@ -179,97 +292,369 @@
       font-size: 15px;
       flex: 1;
     }
-    .product-link {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gold);
-      margin-top: 4px;
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
-    .product-muted {
-      opacity: 0.82;
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .card-actions a.primary-link { color: var(--gold); }
+    .card-actions a.sub-link { color: var(--muted); font-weight: 500; }
+    .card-actions a:hover { text-decoration: underline; color: var(--text); }
+    .product-muted { opacity: 0.8; }
+
+    /* About / Principles */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q .plus { color: var(--gold); font-size: 18px; font-weight: 600; flex-shrink: 0; }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact */
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .contact-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .contact-card p { color: var(--muted); font-size: 15px; max-width: 520px; }
+    .reply-note {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
     }
 
+    /* Footer */
     footer {
-      margin-top: auto;
-      padding: 48px 0 42px;
+      margin-top: 56px;
+      padding: 36px 0 48px;
       border-top: 1px solid var(--border);
       color: var(--faint);
       font-size: 13px;
     }
-    .footer-inner {
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+    .footer-col h4 {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 7px; }
+    .footer-col a { color: var(--muted); }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-    .footer-inner a { color: var(--muted); }
-    .footer-inner a:hover { color: var(--text); }
 
-    @media (max-width: 680px) {
-      header { padding-top: 48px; }
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      header { padding: 48px 0 36px; }
+      .grid-2, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      .nav-right a.hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <nav>
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#top"><span class="studio-dot"></span>DeepWolf Studios</a>
+      <div class="nav-right">
+        <a class="hide-sm" href="#apps">Apps</a>
+        <a class="hide-sm" href="#about">About</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">☀ Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
     <header>
-      <div class="studio-mark"><span class="studio-dot"></span>DeepWolf Studios</div>
+      <div class="eyebrow"><span class="studio-dot"></span>Independent Software Studio</div>
       <h1>Thoughtful apps.<br />Built to last.</h1>
       <p class="lead">
-        Independent software studio crafting calm, privacy-respecting mobile apps for everyday health, focus, and family life.
+        We design calm, privacy-respecting mobile apps focused on everyday health, clarity, and reliable utility — without unnecessary accounts or clutter.
       </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">Explore Apps</a>
+        <a class="btn btn-outline" href="#contact">Contact Studio</a>
+      </div>
     </header>
 
-    <div class="section-label">Products</div>
-
-    <section class="grid">
-      <a class="product" href="https://odkurt.github.io/helixia-web/">
-        <div class="product-top">
-          <div class="app-icon"><img src="./assets/helixia-icon.png" alt="Helixia icon" /></div>
-          <span class="status status-review">In Review</span>
-        </div>
-        <h2>Helixia</h2>
-        <p>Adaptive longevity coach unifying sleep, HRV, biological age, bloodwork, and supplement timing — 100% private on iPhone.</p>
-        <div class="product-link">Visit Helixia →</div>
-      </a>
-
-      <a class="product" href="https://odkurt.github.io/dosely-pro/">
-        <div class="product-top">
-          <div class="app-icon icon-dosely">D</div>
-          <span class="status status-live">Live on iOS</span>
-        </div>
-        <h2>Dosely Pro: Medicine Reminder</h2>
-        <p>Clean, reliable medication tracking and smart daily reminders designed to keep routines simple and stress-free.</p>
-        <div class="product-link">Visit Dosely Pro →</div>
-      </a>
-
-      <div class="product product-muted">
-        <div class="product-top">
-          <div class="app-icon icon-pix">P</div>
-          <span class="status">Coming Soon</span>
-        </div>
-        <h2>PixAlien</h2>
-        <p>Currently in active development. More details coming soon.</p>
+    <section id="apps">
+      <div class="section-head">
+        <div class="section-label">Products</div>
+        <h2 class="section-title">Apps by DeepWolf Studios</h2>
       </div>
 
-      <div class="product product-muted">
-        <div class="product-top">
-          <div class="app-icon icon-tiktac">T</div>
-          <span class="status">Coming Soon</span>
+      <div class="grid-2">
+        <article class="product product-active">
+          <div class="product-top">
+            <div class="app-icon"><img src="./assets/helixia-icon.png" alt="Helixia app icon" /></div>
+            <span class="status status-review">In Review</span>
+          </div>
+          <h3>Helixia</h3>
+          <p>Adaptive longevity coach unifying sleep, HRV, biological age, bloodwork, and supplement timing — stored strictly on your iPhone.</p>
+          <div class="tags">
+            <span class="tag">100% On-Device</span>
+            <span class="tag">No Account</span>
+            <span class="tag">Apple Health</span>
+          </div>
+          <div class="card-actions">
+            <a class="primary-link" href="https://odkurt.github.io/helixia-web/">Product Page →</a>
+            <a class="sub-link" href="https://odkurt.github.io/helixia-web/privacy.html">Privacy</a>
+            <a class="sub-link" href="https://odkurt.github.io/helixia-web/terms.html">Terms</a>
+          </div>
+        </article>
+
+        <article class="product product-active">
+          <div class="product-top">
+            <div class="app-icon icon-dosely">D</div>
+            <span class="status status-live">Live on iOS</span>
+          </div>
+          <h3>Dosely Pro: Medicine Reminder</h3>
+          <p>Clean, reliable medication tracking and smart daily reminders built to keep routines simple and stress-free.</p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Reminders</span>
+            <span class="tag">Simple Tracking</span>
+          </div>
+          <div class="card-actions">
+            <a class="primary-link" href="https://odkurt.github.io/dosely-pro/">Product Page →</a>
+          </div>
+        </article>
+
+        <article class="product product-muted">
+          <div class="product-top">
+            <div class="app-icon icon-pix">P</div>
+            <span class="status">Coming Soon</span>
+          </div>
+          <h3>PixAlien</h3>
+          <p>Currently in active development. More details will be shared ahead of launch.</p>
+          <div class="tags">
+            <span class="tag">In Development</span>
+          </div>
+        </article>
+
+        <article class="product product-muted">
+          <div class="product-top">
+            <div class="app-icon icon-tiktac">T</div>
+            <span class="status">Coming Soon</span>
+          </div>
+          <h3>Tiktac Kids</h3>
+          <p>Currently in active development, designed with clarity and safety for children and parents.</p>
+          <div class="tags">
+            <span class="tag">In Development</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div class="section-label">About</div>
+        <h2 class="section-title">How we build</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Privacy First</h3>
+          <p>We avoid unnecessary cloud accounts and keep personal health and routine data on the device whenever possible.</p>
         </div>
-        <h2>Tiktac Kids</h2>
-        <p>Currently in active development. Designed with kids and parents in mind.</p>
+        <div class="card">
+          <h3>Calm Design</h3>
+          <p>Clear hierarchy, native platform polish, and focused interfaces free of noisy ads or dark patterns.</p>
+        </div>
+        <div class="card">
+          <h3>Built for Longevity</h3>
+          <p>We maintain a small, deliberate portfolio so every app receives consistent updates and direct support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How do I manage or cancel a subscription?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            All subscriptions are processed directly by Apple. You can view, change, or cancel anytime in your iPhone under <em>Settings → Apple ID → Subscriptions</em>.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Where is my personal health data stored?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            For Helixia, all personal logs, bloodwork entries, and supplement schedules stay strictly on your iPhone with zero cloud accounts. Check each app's Privacy Policy for exact details.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How can I send feedback or request a feature?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Email us directly at <a href="mailto:helixia.support@drnstudios.io" style="color: var(--gold);">helixia.support@drnstudios.io</a>. Every message is read directly and answered within 24–48 hours.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h3>Have feedback or a question?</h3>
+          <p>Reach out directly for support, subscription questions, or product feedback across any DeepWolf Studios app.</p>
+          <span class="reply-note">Typical response time: 24–48 hours</span>
+        </div>
+        <a class="btn btn-primary" href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a>
       </div>
     </section>
   </main>
 
   <footer class="container">
-    <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>DeepWolf Studios</h4>
+        <p style="color: var(--muted); max-width: 300px;">Independent mobile studio creating calm, focused, and privacy-respecting iOS applications.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Apps</h4>
+        <ul>
+          <li><a href="https://odkurt.github.io/helixia-web/">Helixia</a></li>
+          <li><a href="https://odkurt.github.io/dosely-pro/">Dosely Pro</a></li>
+          <li><span>PixAlien (Soon)</span></li>
+          <li><span>Tiktac Kids (Soon)</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Support</h4>
+        <ul>
+          <li><a href="https://odkurt.github.io/helixia-web/privacy.html">Helixia Privacy Policy</a></li>
+          <li><a href="https://odkurt.github.io/helixia-web/terms.html">Helixia Terms of Use</a></li>
+          <li><a href="mailto:helixia.support@drnstudios.io">Support Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
       <span>&copy; 2026 DeepWolf Studios</span>
-      <a href="mailto:helixia.support@drnstudios.io">helixia.support@drnstudios.io</a>
+      <span>Static site · Zero tracking cookies</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('dw-theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+      function syncLabel() {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        btn.textContent = isLight ? '☾ Dark' : '☀ Light';
+      }
+      syncLabel();
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('dw-theme', next);
+        syncLabel();
+      });
+
+      document.querySelectorAll('.faq-q').forEach(function (q) {
+        q.addEventListener('click', function () {
+          const item = q.closest('.faq-item');
+          const open = item.classList.toggle('open');
+          q.setAttribute('aria-expanded', open ? 'true' : 'false');
+          q.querySelector('.plus').textContent = open ? '×' : '+';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
