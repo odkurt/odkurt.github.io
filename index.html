@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeepWolf Studios — Independent Mobile Apps</title>
   <meta name="description" content="Independent software studio crafting calm, privacy-first mobile apps for iOS and Android: Helixia, Dosely Pro, PixAlien, and Tiktac Kids." />
+  <link rel="icon" type="image/png" href="./assets/deepwolf-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -98,6 +99,14 @@
       text-transform: uppercase;
       color: var(--text);
     }
+    .nav-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #000;
+    }
     .studio-dot {
       width: 8px;
       height: 8px;
@@ -128,8 +137,33 @@
 
     /* Hero */
     header {
-      padding: 72px 0 48px;
+      padding: 64px 0 48px;
       border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-emblem {
+      justify-self: end;
+      width: min(280px, 100%);
+      aspect-ratio: 1;
+      border-radius: 28px;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .eyebrow {
       display: inline-flex;
@@ -429,6 +463,8 @@
 
     @media (max-width: 720px) {
       header { padding: 48px 0 36px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-emblem { justify-self: start; width: 160px; padding: 12px; border-radius: 22px; }
       .grid-2, .grid-3, .footer-grid { grid-template-columns: 1fr; }
       .nav-right a.hide-sm { display: none; }
     }
@@ -437,7 +473,7 @@
 <body>
   <nav>
     <div class="container nav-inner">
-      <a class="nav-brand" href="#top"><span class="studio-dot"></span>DeepWolf Studios</a>
+      <a class="nav-brand" href="#top"><img class="nav-logo" src="./assets/deepwolf-logo.png" alt="DeepWolf Studios logo" />DeepWolf Studios</a>
       <div class="nav-right">
         <a class="hide-sm" href="#apps">Apps</a>
         <a class="hide-sm" href="#about">About</a>
@@ -450,14 +486,21 @@
 
   <main id="top" class="container">
     <header>
-      <div class="eyebrow"><span class="studio-dot"></span>Independent Software Studio</div>
-      <h1>Thoughtful apps.<br />Built to last.</h1>
-      <p class="lead">
-        We design calm, privacy-respecting mobile apps focused on everyday health, clarity, and reliable utility — without unnecessary accounts or clutter.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps">Explore Apps</a>
-        <a class="btn btn-outline" href="#contact">Contact Studio</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="studio-dot"></span>Independent Software Studio</div>
+          <h1>Thoughtful apps.<br />Built to last.</h1>
+          <p class="lead">
+            We design calm, privacy-respecting mobile apps focused on everyday health, clarity, and reliable utility — without unnecessary accounts or clutter.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apps">Explore Apps</a>
+            <a class="btn btn-outline" href="#contact">Contact Studio</a>
+          </div>
+        </div>
+        <div class="hero-emblem">
+          <img src="./assets/deepwolf-logo.png" alt="DeepWolf Studios geometric wolf emblem" />
+        </div>
       </div>
     </header>
 
