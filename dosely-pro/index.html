@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dosely Pro — Medicine Reminder &amp; Smart Pill Tracker</title>
+  <meta name="description" content="Smart medication reminders, medicine cabinet stock &amp; expiry tracking, GS1 barcode scanning, family profiles, and shareable PDF reports — private and local-first on iOS &amp; Android." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B14;
+      --surface: #101622;
+      --surface-alt: #172030;
+      --border: #1F293D;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --faint: #64748B;
+      --accent: #F97316;
+      --accent-soft: #DF865E;
+      --accent-dim: rgba(249, 115, 22, 0.14);
+      --gold: #E6C384;
+      --gold-dim: rgba(230, 195, 132, 0.12);
+      --sky: #38BDF8;
+      --sky-dim: rgba(56, 189, 248, 0.12);
+      --sage: #6FA382;
+      --sage-dim: rgba(111, 163, 130, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 480px at 50% -120px, rgba(249, 115, 22, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 88% 8%, rgba(56, 189, 248, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(31, 41, 61, 0.7);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-studio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-studio:hover {
+      border-color: rgba(230, 195, 132, 0.45);
+      transform: translateY(-1px);
+    }
+    .nav-studio img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #000;
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .hero-icon {
+      display: block;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      margin: 0 auto 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    h1 {
+      font-size: clamp(36px, 5.2vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      line-height: 1.08;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    h1 span {
+      background: linear-gradient(120deg, var(--gold), var(--accent), var(--accent-soft));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(16px, 2.2vw, 19px);
+      max-width: 630px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      background: #0B0F17;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F3F4F6;
+      min-width: 168px;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .store-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+    .store-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .store-meta { display: flex; flex-direction: column; line-height: 1.15; }
+    .store-meta small { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; }
+    .store-meta strong { font-size: 14px; font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0B0F17;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(230, 195, 132, 0.45); }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .trust-strip span::before {
+      content: "✓ ";
+      color: var(--sage);
+      font-weight: 800;
+    }
+
+    /* Screenshots */
+    .showcase { padding: 24px 0 64px; }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .screen-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+    .screen-card img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .section-eyebrow {
+      color: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 16px; }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .card p, .card li { color: var(--muted); font-size: 15px; }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .tag-coral { background: var(--accent-dim); border-color: rgba(249, 115, 22, 0.3); }
+    .tag-gold { background: var(--gold-dim); border-color: rgba(230, 195, 132, 0.3); }
+    .tag-sky { background: var(--sky-dim); border-color: rgba(56, 189, 248, 0.3); }
+    .tag-sage { background: var(--sage-dim); border-color: rgba(111, 163, 130, 0.3); }
+
+    /* Free vs Pro */
+    .price-card {
+      border-color: rgba(230, 195, 132, 0.35);
+      background: linear-gradient(180deg, rgba(230, 195, 132, 0.06), var(--surface));
+    }
+    .plan-label {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 4px 0 6px;
+    }
+    .clean-list { list-style: none; display: grid; gap: 9px; margin-top: 14px; }
+    .clean-list li::before { content: "✦ "; color: var(--sage); font-weight: 700; }
+    .price-card .clean-list li::before { color: var(--gold); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q .plus { color: var(--gold); font-size: 18px; font-weight: 600; flex-shrink: 0; }
+    .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Support */
+    .help-list { padding-left: 18px; display: grid; gap: 10px; margin-top: 14px; }
+    .help-list strong { color: var(--text); }
+    .help-list em { color: var(--text); font-style: normal; }
+    .support-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 32px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--faint);
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .screens {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screen-card { flex: 0 0 68%; scroll-snap-align: center; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-studio { display: none; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding-top: 48px; }
+      .nav-links a.hide-sm { display: none; }
+      .screen-card { flex: 0 0 78%; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon.png" alt="Dosely Pro app icon" />
+        <span>Dosely Pro</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#plans">Plans</a>
+        <a href="#support">Support</a>
+        <a class="nav-studio" href="https://odkurt.github.io/"><img src="./assets/deepwolf-logo.png" alt="DeepWolf Studios" /><span>DeepWolf Studios</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <header class="hero">
+      <img class="hero-icon" src="./assets/icon.png" alt="Dosely Pro" />
+      <div class="pill"><span class="pill-dot"></span>iOS &amp; Android · Local-First Health</div>
+      <h1>Never Miss a <span>Dose</span>.<br />Calm &amp; Private by Design.</h1>
+      <p class="hero-sub">
+        Smart medication reminders, medicine cabinet stock &amp; expiry tracking, barcode scanning, family profiles, and shareable PDF reports — kept safely on your device.
+      </p>
+      <div class="cta-row">
+        <a class="store-btn" href="https://apps.apple.com/app/id6759227168" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span class="store-meta"><small>Download on</small><strong>App Store</strong></span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.drnstudios.doselypro" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.43V3.244c0-.54.215-1.05.609-1.43z"/><path fill="#4285F4" d="M13.792 12L17.4 8.393l-12.1-6.98a2.01 2.01 0 0 0-1.691.4L13.792 12z"/><path fill="#FBBC05" d="M13.792 12l-10.183 10.186c.47.372 1.11.515 1.691.4l12.1-6.98L13.792 12z"/><path fill="#EA4335" d="M20.5 10.573l-3.1-2.18L13.792 12l3.608 3.607 3.1-2.18c.96-.555.96-2.3 0-2.854z"/></svg>
+          <span class="store-meta"><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <div class="trust-strip">
+        <span>No Account Required</span>
+        <span>Data Stays On Your Device</span>
+        <span>Available in 10 Languages</span>
+      </div>
+    </header>
+
+    <section class="showcase" aria-label="App Screenshots">
+      <div class="screens">
+        <div class="screen-card"><img src="./assets/screen-home.png" alt="Dosely Pro daily reminders and streak tracking" loading="eager" /></div>
+        <div class="screen-card"><img src="./assets/screen-cabinet.png" alt="Dosely Pro medicine cabinet stock and expiry tracking" loading="eager" /></div>
+        <div class="screen-card"><img src="./assets/screen-reminders.png" alt="Dosely Pro flexible medication schedules" loading="lazy" /></div>
+        <div class="screen-card"><img src="./assets/screen-history.png" alt="Dosely Pro dose history, calendar, and PDF reports" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-head">
+        <div class="section-eyebrow">Why Dosely Pro</div>
+        <h2>Simple enough for every day. Reliable when it counts.</h2>
+        <p>No sign-up walls, no clutter, and no ads interrupting your routine — just clear reminders built for real households.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge tag-coral">⏰</div>
+          <h3>Smart Reminders</h3>
+          <p>Daily, weekday, monthly, or custom interval schedules with future start dates, end dates, and empty/full stomach cues.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sky">📷</div>
+          <h3>Scan &amp; Fill Fast</h3>
+          <p>Scan GS1 DataMatrix codes and barcodes to fill in medication name, pack size, and expiry date — or fall back to box photo OCR or manual entry.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sage">🔒</div>
+          <h3>Private by Default</h3>
+          <p>No login or cloud account required. Your medications, profiles, and dose history stay right on your phone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="section-eyebrow">Inside the App</div>
+        <h2>Everything you need in one calm place.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon-badge tag-gold">📦</div>
+          <h3>Medicine Cabinet &amp; Expiry Alerts</h3>
+          <p>Manage household medications, watch remaining stock decrease automatically as doses are taken, and get alerted before anything expires or runs out.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-coral">🔔</div>
+          <h3>Persistent Nudge Burst &amp; Quiet Hours</h3>
+          <p>Mark doses taken or snooze straight from the notification. Turn on gentle repeat nudges for important meds and define Smart Quiet Hours for uninterrupted sleep.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sky">📄</div>
+          <h3>History, Streaks &amp; PDF Reports</h3>
+          <p>Follow daily streaks, spot the most frequently missed doses on a calendar view, and export a clean PDF adherence report to share with your doctor.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge tag-sage">👨‍👩‍👧</div>
+          <h3>Family Profiles &amp; 10 Languages</h3>
+          <p>Keep medications organized for yourself and family members in separate profiles, available in English, Turkish, German, Spanish, French, Italian, Portuguese, Russian, Japanese, and Korean.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="section-head">
+        <div class="section-eyebrow">Plans</div>
+        <h2>Start free. Upgrade when you need more.</h2>
+        <p>Subscriptions and lifetime access are billed directly by Apple App Store or Google Play. Pricing adapts to your region.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="plan-label">Get Started</div>
+          <p>Track your daily medications privately with zero account needed.</p>
+          <ul class="clean-list">
+            <li>Personal medication reminders &amp; schedules</li>
+            <li>Medicine cabinet &amp; expiry date tracking</li>
+            <li>Daily streaks &amp; calendar history</li>
+            <li>Free smart box / barcode scans to try</li>
+            <li>100% local on-device storage</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <h3>Dosely Pro</h3>
+          <div class="plan-label">Full Access</div>
+          <p>Flexible monthly, annual, or one-time lifetime options inside the app.</p>
+          <ul class="clean-list">
+            <li>Unlimited family profiles</li>
+            <li>Unlimited customizable reminders</li>
+            <li>Unlimited smart box &amp; code scanning</li>
+            <li>Persistent notifications (Nudge Burst)</li>
+            <li>Smart Quiet Hours &amp; advanced avatars</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div class="section-eyebrow">FAQ</div>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Where is my medication data stored?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Locally on your device. Dosely Pro does not require an account or upload your medications, reminders, or history to our servers.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How does barcode &amp; box scanning protect my privacy?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Text recognition runs on your device. When looking up a scanned barcode, only the numeric barcode identifier is sent to public product databases (such as openFDA or Open Food Facts) — never your personal details.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How do I manage or cancel my subscription?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            All billing is handled directly by Apple or Google. Manage or cancel anytime in <em>iPhone Settings → Apple ID → Subscriptions</em> or <em>Google Play → Payments &amp; subscriptions</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="card">
+        <h2>Support &amp; Legal</h2>
+        <p>Questions about reminders, barcode scanning, purchases, or your local data? We reply directly.</p>
+        <ul class="help-list">
+          <li><strong>Notification settings:</strong> Make sure notifications are allowed for <em>Dosely Pro</em> in your device settings so alarms arrive on time.</li>
+          <li><strong>Manage or cancel subscription:</strong> Use <em>Apple ID → Subscriptions</em> (iOS) or <em>Google Play → Subscriptions</em> (Android). Restore purchases anytime inside the app.</li>
+          <li><strong>Reset local data:</strong> Open Dosely Pro → <em>More → Settings → Reset all data</em> to permanently remove your records from the device.</li>
+        </ul>
+        <div class="support-links">
+          <a class="btn btn-primary" href="mailto:doselypro.support@drnstudios.io">doselypro.support@drnstudios.io</a>
+          <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="./terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://odkurt.github.io/">DeepWolf Studios</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://apps.apple.com/app/id6759227168" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.drnstudios.doselypro" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="mailto:doselypro.support@drnstudios.io">Support</a>
+      </div>
+      <p>Dosely Pro is a medication reminder tool, not a medical device. It does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before changing your medication.</p>
+      <p>&copy; 2027 Dosely Pro · DeepWolf Studios</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+      q.addEventListener('click', function () {
+        const item = q.closest('.faq-item');
+        const open = item.classList.toggle('open');
+        q.setAttribute('aria-expanded', open ? 'true' : 'false');
+        q.querySelector('.plus').textContent = open ? '×' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
